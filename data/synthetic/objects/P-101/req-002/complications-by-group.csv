@@ -1,0 +1,9 @@
+# NORTHVALE TRE - SYNTHETIC DEMONSTRATION DATA - NOT REAL PATIENT DATA
+# Project: P-101
+# Requested by: Dr R. Okafor
+# Researcher assessment: Safe to release
+group,complications,no_complications
+Group A,141,602
+Group B,38,211
+Group C,7,64
+Group D,3,22

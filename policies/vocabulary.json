@@ -1,0 +1,37 @@
+{
+  "policy_id": "NORTHVALE-TRE-DEMO",
+  "policy_name": "Northvale TRE output-checking policy (fictional)",
+  "illustrative": "A fictional trusted research environment and policy, invented for a demonstration. Not any real TRE's rules.",
+  "outcomes": [
+    {
+      "code": "SAFE",
+      "name": "Safe to release",
+      "rank": 0
+    },
+    {
+      "code": "CHANGES",
+      "name": "Release after changes",
+      "rank": 1
+    },
+    {
+      "code": "WITHHOLD",
+      "name": "Withhold",
+      "rank": 2
+    }
+  ],
+  "states": {
+    "UNASSESSED": "Not yet checked: it stays in the airlock.",
+    "UNKNOWN": "Checked, but the rules can't judge it (an image, say): it needs a manual check, and stays in the airlock."
+  },
+  "projects": [
+    {
+      "code": "P-101",
+      "name": "Cardiometabolic outcomes in the Northvale cohort"
+    },
+    {
+      "code": "P-202",
+      "name": "Respiratory admissions and air quality"
+    }
+  ],
+  "five_safes": "Covers safe data and safe outputs; safe people, projects and settings are the TRE's own controls."
+}

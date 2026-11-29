@@ -1,0 +1,8 @@
+# NORTHVALE TRE - SYNTHETIC DEMONSTRATION DATA - NOT REAL PATIENT DATA
+# Project: P-202
+# Requested by: Dr T. Haas
+# Researcher assessment: Safe to release
+nhs_number,postcode,date_of_birth,admissions
+943 476 5919,NV1 4QX,1958-03-11,3
+401 023 2137,NV3 9LD,1949-11-02,5
+634 502 8811,NV2 7RS,1962-06-30,2

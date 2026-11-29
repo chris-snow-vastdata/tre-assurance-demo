@@ -1,0 +1,10 @@
+# NORTHVALE TRE - SYNTHETIC DEMONSTRATION DATA - NOT REAL PATIENT DATA
+# Project: P-101
+# Requested by: Dr L. Moreau
+# Researcher assessment: Safe to release
+# Note: n = 2418; residual degrees of freedom = 2414
+term,estimate,std_error,p_value
+(intercept),-2.14,0.21,<0.001
+age_per_10y,0.31,0.04,<0.001
+smoker,0.52,0.09,<0.001
+bmi,0.04,0.01,0.002

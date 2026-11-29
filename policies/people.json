@@ -1,0 +1,65 @@
+{
+  "illustrative": "Fictional people.",
+  "people": [
+    {
+      "id": "okafor",
+      "name": "Dr R. Okafor",
+      "org": "Northvale University",
+      "roles": [
+        "researcher"
+      ],
+      "projects": [
+        "P-101"
+      ]
+    },
+    {
+      "id": "moreau",
+      "name": "Dr L. Moreau",
+      "org": "Northvale University",
+      "roles": [
+        "researcher"
+      ],
+      "projects": [
+        "P-101"
+      ]
+    },
+    {
+      "id": "haas",
+      "name": "Dr T. Haas",
+      "org": "Northvale Institute",
+      "roles": [
+        "researcher"
+      ],
+      "projects": [
+        "P-202"
+      ]
+    },
+    {
+      "id": "kim",
+      "name": "J. Kim",
+      "org": "TRE Output Checking",
+      "roles": [
+        "output_checker"
+      ],
+      "projects": []
+    },
+    {
+      "id": "reid",
+      "name": "S. Reid",
+      "org": "TRE Output Checking",
+      "roles": [
+        "output_checker"
+      ],
+      "projects": []
+    },
+    {
+      "id": "alvarez",
+      "name": "M. Alvarez",
+      "org": "Data Custodian",
+      "roles": [
+        "custodian"
+      ],
+      "projects": []
+    }
+  ]
+}

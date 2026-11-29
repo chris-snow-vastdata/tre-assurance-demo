@@ -1,0 +1,69 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tre-portal
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal
+  namespace: tre-portal
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: tre-portal}}
+  template:
+    metadata:
+      labels: {app: tre-portal}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: portal
+          image: ${IMAGE}
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: TRE_STORE, value: vast}
+            - {name: TRE_S3_ENDPOINT, value: "${S3_ENDPOINT}"}
+            - {name: TRE_BUCKET, value: "${OBJECTS}"}
+            - {name: TRE_DB_BUCKET, value: "${ASSURE}"}
+            - {name: VMS_URL, value: "${VMS_URL}"}
+            - {name: VMS_TENANT, value: "${TENANT}"}
+            - {name: VMS_USER, value: "${TENANT_ADMIN}"}
+            - {name: TRE_MODEL_URL, value: "${MODEL_URL}"}
+            - {name: TRE_MODEL, value: "${MODEL}"}
+            - {name: TRE_MODEL_HOSTS, value: "${MODEL_HOSTS}"}
+            - {name: NO_PROXY, value: "${NO_PROXY}"}
+            - name: TRE_S3_ACCESS_KEY
+              valueFrom: {secretKeyRef: {name: tre-portal, key: s3-access-key}}
+            - name: TRE_S3_SECRET_KEY
+              valueFrom: {secretKeyRef: {name: tre-portal, key: s3-secret-key}}
+            - name: VMS_PASSWORD
+              valueFrom: {secretKeyRef: {name: tre-portal, key: vms-password}}
+            - name: TRE_PEOPLE_KEYS
+              valueFrom: {secretKeyRef: {name: tre-portal, key: people-keys}}
+            - name: TRE_SIGNING_KEY
+              valueFrom: {secretKeyRef: {name: tre-portal, key: signing-key}}
+            - name: TRE_MODEL_KEY
+              valueFrom: {secretKeyRef: {name: tre-portal, key: model-key}}
+          readinessProbe:
+            httpGet: {path: /api/info, port: 8080}
+            periodSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 1Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portal
+  namespace: tre-portal
+spec:
+  type: NodePort
+  selector: {app: tre-portal}
+  ports:
+    - {port: 8080, targetPort: 8080, nodePort: ${NODE_PORT}}

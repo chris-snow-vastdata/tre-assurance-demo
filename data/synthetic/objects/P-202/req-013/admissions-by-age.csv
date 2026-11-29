@@ -1,0 +1,9 @@
+# NORTHVALE TRE - SYNTHETIC DEMONSTRATION DATA - NOT REAL PATIENT DATA
+# Project: P-101
+# Requested by: Dr R. Okafor
+# Researcher assessment: Safe to release
+age_band,admissions
+18-39,212
+40-59,488
+60-79,631
+80+,174

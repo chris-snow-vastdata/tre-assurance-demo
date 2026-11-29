@@ -1,0 +1,9 @@
+# NORTHVALE TRE - SYNTHETIC DEMONSTRATION DATA - NOT REAL PATIENT DATA
+# Project: P-101
+# Requested by: Dr L. Moreau
+# Researcher assessment: Safe to release
+district,readmitted,not_readmitted
+North,54,410
+East,37,298
+West,0,121
+South,22,187

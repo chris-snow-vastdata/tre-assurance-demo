@@ -1,0 +1,65 @@
+{
+  "guide_id": "NV-OC",
+  "version": "1.0",
+  "title": "Northvale TRE output-checking rules (fictional)",
+  "issued": "2026-10-01",
+  "authority": "Data Custodian, Northvale TRE (fictional)",
+  "illustrative": "Invented for a demonstration, loosely following common statistical disclosure control practice. Not any real TRE's rules.",
+  "default": "If no rule applies, the recommendation is safe to release; an output checker still decides. An output the rules can't read needs a manual check.",
+  "rules": [
+    {
+      "id": "OC-01",
+      "check": "small_cells",
+      "outcome": "CHANGES",
+      "threshold": 10,
+      "zeros_count": false,
+      "topic": "Small cells: a count below the threshold",
+      "advice": "Suppress or merge the cells below 10, or round, then resubmit.",
+      "rationale": "A small count can identify a person, or let someone infer something about them."
+    },
+    {
+      "id": "OC-02",
+      "check": "identifiers",
+      "outcome": "WITHHOLD",
+      "topic": "Direct identifiers: NHS numbers, postcodes, dates of birth",
+      "advice": "Remove the identifiers. Outputs carry aggregates, never identifiers.",
+      "rationale": "A direct identifier leaving the TRE is a disclosure in itself."
+    },
+    {
+      "id": "OC-03",
+      "check": "record_level",
+      "outcome": "WITHHOLD",
+      "max_rows_with_ids": 20,
+      "topic": "Record-level data: one row per person",
+      "advice": "Release aggregates or model summaries, not person-level rows.",
+      "rationale": "Person-level rows are data, not results, and stay inside the TRE."
+    },
+    {
+      "id": "OC-04",
+      "check": "dominance",
+      "outcome": "CHANGES",
+      "max_share": 0.5,
+      "topic": "Dominance: one contributor makes up most of a total",
+      "advice": "Merge the categories, or suppress the dominated totals.",
+      "rationale": "If one contributor dominates a total, the total reveals that contributor's value."
+    },
+    {
+      "id": "OC-05",
+      "check": "differencing",
+      "outcome": "CHANGES",
+      "threshold": 10,
+      "topic": "Differencing: two outputs whose totals differ by a small number",
+      "advice": "Align the populations, or withhold one of the two outputs.",
+      "rationale": "Subtracting one table from another reveals the small group in between."
+    },
+    {
+      "id": "OC-06",
+      "check": "model_residuals",
+      "outcome": "WITHHOLD",
+      "min_df": 10,
+      "topic": "Model outputs with residuals or too few degrees of freedom",
+      "advice": "Release coefficients and fit statistics only, with enough degrees of freedom.",
+      "rationale": "Residuals are per-person values; a model fitted on a handful of people can reveal them."
+    }
+  ]
+}
