@@ -127,3 +127,32 @@ def test_a_stale_check_cannot_be_decided(store):
     a = store.get(k)["assessment"]
     with pytest.raises(review.Refused, match="changed"):
         review.check("kim", a, "release", current_sha256="0" * 64)
+
+
+def _fake(answer):
+    return lambda messages: json.dumps(answer)
+
+
+def test_the_model_can_add_a_concern_but_never_clear_one():
+    from tre import model
+    k = "P-101/req-001/admissions-by-age.csv"
+    clear = model.assess(SEED / "P-101/req-002/complications-by-group.csv", "P-101/req-002/complications-by-group.csv", "1.0",
+                         complete=_fake({"outcome": "SAFE", "rules": [], "evidence": [], "rationale": "looks fine"}))
+    assert clear["recommended"]["outcome"] == "CHANGES"           # a SAFE proposal can't clear the small cells
+    from tre import extract
+    seg = next(s for s in extract.extract(SEED / k)["segments"] if "80+" in s["text"])
+    a = model.assess(SEED / k, k, "1.0", complete=_fake({"outcome": "CHANGES", "rules": ["OC-01"], "confidence": "low",
+                     "evidence": [{"rule": "OC-01", "loc": seg["loc"], "quote": "80+,174"}], "rationale": "rare age group"}))
+    assert a["model"]["status"] == "accepted" and a["recommended"]["outcome"] == "CHANGES"
+    bad = model.assess(SEED / k, k, "1.0", complete=_fake({"outcome": "WITHHOLD", "rules": ["OC-99"], "evidence": []}))
+    assert bad["model"]["status"] == "rejected" and bad["recommended"]["outcome"] == "SAFE"
+
+
+def test_the_model_is_off_unless_an_allowed_endpoint_is_set(monkeypatch):
+    from tre import model
+    monkeypatch.setenv("TRE_MODEL_URL", "https://public-model.example/v1")
+    monkeypatch.setenv("TRE_MODEL_KEY", "k")
+    monkeypatch.setenv("TRE_MODEL", "m")
+    monkeypatch.setenv("TRE_MODEL_HOSTS", "models.internal.example")
+    with pytest.raises(model.ModelError, match="not in TRE_MODEL_HOSTS"):
+        model.chat([])

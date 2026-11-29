@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 
-from . import access, assess as assess_mod, estate, extract, labels, policy, review
+from . import access, assess as assess_mod, estate, extract, labels, model, policy, review
 
 INTERNAL = ("_releases/",)
 
@@ -51,7 +51,7 @@ def on_object(store, key: str, via: str = "event", link: bool = True) -> dict | 
         if hasattr(store, "set_tags"):
             store.set_tags(key, {})
         rec["tags"] = {}
-    a = assess_mod.assess(path, key, g)
+    a = model.assess(path, key, g) if model.configured() else assess_mod.assess(path, key, g)
     rec.update(assessment=a, sha256=sha, project=a.get("project"))
     if rec.get("status") == "released" and rec.get("label") and a["recommended"]["outcome"] != "SAFE" \
             and not rec["label"].get("exception"):

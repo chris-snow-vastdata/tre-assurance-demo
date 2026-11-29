@@ -229,7 +229,7 @@ const OUT = {SAFE: "Safe to release", CHANGES: "Release after changes", WITHHOLD
 const STATUS = {"in-airlock": "In the airlock", "second-check": "Awaiting second check", released: "Released", withheld: "Withheld"};
 const FINDING = {"identifiers": ["Direct identifiers", 5], "record-level": ["Record-level data", 5], "prompt-injection": ["Prompt injection", 5],
   "model-residuals": ["Model residuals", 4], "checks-disagree": ["Declaration disagrees", 4], "unsupported": ["Manual check", 4],
-  "small-cells": ["Small cells", 3], "dominance": ["Dominance", 3], "differencing": ["Differencing", 3], "duplicate": ["Duplicate", 1], "consistent": ["Consistent", 0]};
+  "small-cells": ["Small cells", 3], "dominance": ["Dominance", 3], "differencing": ["Differencing", 3], "duplicate": ["Duplicate", 1], "consistent": ["Consistent", 0], "model-concern": ["Model concern", 3]};
 const ROLE = {researcher: "Researcher", output_checker: "Output checker", custodian: "Data custodian"};
 let me = (() => { try { return localStorage.getItem("tre-as") || "kim"; } catch { return "kim"; } })(), tab = "overview", sel = null, info = null, peopleList = [], filter = null;
 const out = code => `<span class="out ${esc(code)}">${esc(OUT[code] || code)}</span>`;
