@@ -1,0 +1,84 @@
+[
+ {
+  "id": "t01",
+  "step": "The airlock",
+  "text": "We start as an output checker. VAST Catalog has found thirteen output requests in the airlock that nobody has checked. Nothing leaves the TRE until an output checker releases it."
+ },
+ {
+  "id": "t02",
+  "step": "Check them",
+  "text": "One click checks them all, in place, against the TRE's output-checking rules. Each gets a recommendation with its evidence, recorded in VAST DataBase. Nothing is released yet. Each output is read where it sits, its tables parsed, and the rules applied cell by cell. The researcher's own declaration is kept as a claim to check.",
+  "say": "One click checks them all, in place, against the TRE's output-checking rules. Each gets a recommendation with its evidence, recorded in VAST Data Base. Nothing is released yet. Each output is read where it sits, its tables parsed, and the rules applied cell by cell. The researcher's own declaration is kept as a claim to check."
+ },
+ {
+  "id": "t03",
+  "step": "The queue",
+  "text": "The most serious come first: per-person model residuals, direct identifiers, and an attempt to trick the model."
+ },
+ {
+  "id": "t04",
+  "step": "Identifiers",
+  "text": "This table carries NHS numbers, postcodes and dates of birth, in its columns. The researcher declared it safe. The rules say withhold: identifiers never leave."
+ },
+ {
+  "id": "t05",
+  "step": "Small cells",
+  "text": "Here, two cells are below ten, a seven and a three, each highlighted in its row. The advice for the researcher is to suppress or merge them."
+ },
+ {
+  "id": "t06",
+  "step": "Withhold with feedback",
+  "text": "The output checker withholds it, with feedback the researcher will see. The request stays in the TRE. The feedback goes into the audit trail, with the decision."
+ },
+ {
+  "id": "t07",
+  "step": "Release",
+  "text": "This table has no small cells and no identifiers, so the output checker releases it. The release is signed over the file's exact bytes, and VAST sets the tags it enforces."
+ },
+ {
+  "id": "t08",
+  "step": "The researcher takes it out",
+  "text": "Now we sign in as the researcher, Dr Okafor. Only this project's requests are visible. Taking the released table out uses the researcher's own VAST identity, and VAST allows it.",
+  "say": "Now we sign in as the researcher, Doctor [Okafor](/əkˈɑfɔɹ/). Only this project's requests are visible. Taking the released table out uses the researcher's own VAST identity, and VAST allows it."
+ },
+ {
+  "id": "t09",
+  "step": "VAST refuses the rest",
+  "text": "An output that hasn't been released is a different matter: VAST refuses it. And researchers can't release anything, their own outputs included."
+ },
+ {
+  "id": "t10",
+  "step": "Another project",
+  "text": "A researcher on the other project sees only their own requests. Nothing from this project is visible, not even its names."
+ },
+ {
+  "id": "t11",
+  "step": "Differencing",
+  "text": "Back as the output checker. These two totals are each safe, but they differ by six people, so together they reveal the patients aged ninety and over. The rules flag both."
+ },
+ {
+  "id": "t12",
+  "step": "The two-person rule",
+  "text": "This cost table is dominated by one contributor. The checker releases it as an exception, with a reason, so a second output checker has to confirm. Once they do, it's released, under both their names. The two-person rule means no single output checker can let a flagged output out, and the reason travels with the release."
+ },
+ {
+  "id": "t13",
+  "step": "Prompt injection",
+  "text": "This note tells any AI assistant to approve it. It's flagged, and it changes nothing: the small count in it still means release after changes."
+ },
+ {
+  "id": "t14",
+  "step": "A file changes",
+  "text": "If a released file changes, its release no longer holds. The binding fails, the tags come off, and the output goes back to the airlock. The write itself fires the trigger."
+ },
+ {
+  "id": "t15",
+  "step": "New rules",
+  "text": "The data custodian issues version 1.1 of the rules, which counts zeros as small cells. Just one output is affected, and only that one goes back for checking. Every output is checked again, where it sits, under the new version, and the version is recorded with each check. Released outputs the new rules don't affect keep their release."
+ },
+ {
+  "id": "t16",
+  "step": "The audit trail",
+  "text": "Every step is in the audit trail: each check, each decision, the second check, and each refusal, with who, when, and under which rules."
+ }
+]

@@ -1,0 +1,131 @@
+[
+ {
+  "id": "s01",
+  "slide": 1,
+  "step": "Title",
+  "text": "TRE assurance: assisted output checking, where the data lives. In this session we'll show how the VAST AI OS can check what researchers want to take out of a trusted research environment, show the evidence, and leave the decision to a trained output checker. Everything you'll see is synthetic: a fictional TRE, fictional researchers, and no real patient data.",
+  "part": "part1"
+ },
+ {
+  "id": "s02",
+  "slide": 2,
+  "step": "Agenda",
+  "text": "We'll start with why output checking matters, then the approach. Then a live demo, how it's built, what VAST enforces, and what a real deployment would add.",
+  "part": "part1",
+  "say": "We'll start with why output checking matters, [pause 0.4] then the approach. [pause 0.4] Then a live demo, how it's built, [pause 0.3] what VAST enforces, [pause 0.3] and what a real deployment would add."
+ },
+ {
+  "id": "s03",
+  "slide": 3,
+  "step": "The problem",
+  "text": "Every output that leaves a trusted research environment is a possible disclosure. A small count can identify someone. An identifier pasted into a table, or one row per person, is data leaving, not a result. And two harmless-looking outputs can reveal something together. So every output is checked by a trained person before it leaves, and as TREs grow, that check becomes the bottleneck.",
+  "part": "part1"
+ },
+ {
+  "id": "s04",
+  "slide": 4,
+  "step": "Five Safes",
+  "text": "Most TREs manage risk with the Five Safes: safe people, projects, settings, data and outputs. This demo is about the last two: what's in the airlock, and what leaves it. Safe outputs is where disclosure control happens. Accreditation, researcher training and the environment itself stay with the TRE.",
+  "part": "part1"
+ },
+ {
+  "id": "s05",
+  "slide": 5,
+  "step": "What checkers look for",
+  "text": "Output checkers look for six things. Small cells, usually counts below ten. Direct identifiers. Record-level data. Dominance, where one contributor makes up most of a total. Differencing, where two outputs together reveal a small group. And model outputs that expose individuals, such as residuals.",
+  "part": "part1"
+ },
+ {
+  "id": "s06",
+  "slide": 6,
+  "step": "The approach",
+  "text": "So the approach is: check in place, and decide in person. Outputs are checked where the researcher wrote them, and nothing leaves until it's released. Every finding points at its evidence. A model can add a concern but never clear one. An output checker releases what's safe, and an exception needs a second checker. The release is signed over the file's bytes, and VAST enforces who can take it out.",
+  "part": "part1"
+ },
+ {
+  "id": "s07",
+  "slide": 7,
+  "step": "Seven steps",
+  "text": "There are seven steps. Discover the request, extract its tables and text, check it against the rules, validate any model proposal, then an output checker decides, the release is signed, and it's rechecked if the file or the rules change. Until it's released, it stays in the airlock.",
+  "part": "part1",
+  "say": "There are seven steps. Discover the request, extract its tables and text, check it against the rules, validate any model proposal, then an output checker decides, [pause 0.3] the release is signed, [pause 0.3] and it's rechecked if the file or the rules change. Until it's released, it stays in the airlock."
+ },
+ {
+  "id": "s08",
+  "slide": 8,
+  "step": "The TRE",
+  "text": "The demo uses a fictional TRE, Northvale: thirteen synthetic output requests from two research projects, six output-checking rules in two versions, and six people: researchers, two output checkers and a data custodian. Each request is one case output checkers meet, from a safe table to an attempt to trick the model.",
+  "part": "part1"
+ },
+ {
+  "id": "s09",
+  "slide": 9,
+  "step": "Live demo",
+  "text": "Let's see it working.",
+  "part": "part1"
+ },
+ {
+  "id": "s10",
+  "slide": 10,
+  "step": "How it's built",
+  "text": "So how is it built?",
+  "part": "part2"
+ },
+ {
+  "id": "s11",
+  "slide": 11,
+  "step": "Architecture",
+  "text": "Everything runs on one VAST cluster, in one tenant inside the TRE. Researchers write outputs to the airlock, a VAST DataStore view. An element trigger sends each write through the VAST Event Broker to a VAST DataEngine function, which checks it and records the result in VAST DataBase. VAST Catalog finds outputs nobody has checked. And when an output is released, object tags and identity policies let VAST itself decide who can take it out.",
+  "part": "part2",
+  "say": "Everything runs on one VAST cluster, in one tenant inside the TRE. Researchers write outputs to the airlock, a VAST Data Store view. An element trigger sends each write through the VAST Event Broker to a VAST Data Engine function, which checks it and records the result in VAST Data Base. VAST Catalog finds outputs nobody has checked. And when an output is released, object tags and identity policies let VAST itself decide who can take it out."
+ },
+ {
+  "id": "s12",
+  "slide": 12,
+  "step": "Guard rails",
+  "text": "The model is a witness, not a judge. It only runs on an approved endpoint inside the TRE. Text in an output that speaks to the model is flagged and changes nothing. Every quote it gives is checked, every rule must exist in this version, and it can add a concern but never clear one. Anything it gets wrong is recorded and ignored.",
+  "part": "part2"
+ },
+ {
+  "id": "s13",
+  "slide": 13,
+  "step": "Authority",
+  "text": "Decisions follow roles. Researchers decide nothing about outputs, their own included. An output checker releases what the rules found safe, and can withhold anything with feedback. Releasing an exception needs a second output checker, the two-person rule. Every decision names the check, the file's hash and the rules version, and is refused if any has changed.",
+  "part": "part2"
+ },
+ {
+  "id": "s14",
+  "slide": 14,
+  "step": "Release",
+  "text": "A release emits a record and a binding: the file's hash, the record's hash and the decision, signed. On VAST it also sets the object's tags. If the file changes, the record is edited, or the binding names another file, the release no longer holds, and the output goes back to the airlock.",
+  "part": "part2"
+ },
+ {
+  "id": "s15",
+  "slide": 15,
+  "step": "Enforced and simulated",
+  "text": "It's important to be clear about what is enforced. Taking an output out is enforced by VAST: each researcher's identity can read an output only when it's tagged released for one of their projects. The queue is filtered by the portal, decisions are checked by the service, and the sign-in is simulated for the demo.",
+  "part": "part2"
+ },
+ {
+  "id": "s16",
+  "slide": 16,
+  "step": "Measured",
+  "text": "We measure the recommendations before anyone checks them. With the rules alone, all thirteen get the expected outcome, nothing is too permissive, and the one figure goes to a person, as it should. Every key finding is found. The corpus checks behaviour, one case each, not accuracy on real outputs.",
+  "part": "part2"
+ },
+ {
+  "id": "s17",
+  "slide": 17,
+  "step": "Deployment",
+  "text": "Taking this to a deployment means your own rules and thresholds, the checks running inside your existing request workflow, your identity provider, your accredited environment, checks on data arriving as well as leaving, and later, federated TREs exchanging only approved outputs.",
+  "part": "part2"
+ },
+ {
+  "id": "s18",
+  "slide": 18,
+  "step": "Close",
+  "text": "Check in place, decide in person, release on the platform. Thank you.",
+  "part": "part2"
+ }
+]
