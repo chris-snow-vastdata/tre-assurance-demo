@@ -54,7 +54,7 @@
   "id": "s08",
   "slide": 8,
   "step": "The TRE",
-  "text": "The demo uses a fictional TRE, Northvale: thirteen synthetic output requests from two research projects, six output-checking rules in two versions, and six people: researchers, two output checkers and a data custodian. Each request is one case output checkers meet, from a safe table to an attempt to trick the model.",
+  "text": "The demo uses a fictional TRE, Northvale: thirteen synthetic output requests from two research projects, six output-checking rules in two versions, and six people: researchers, two output checkers and a data custodian. The data is synthetic, but the VAST cluster is real: every trigger, function, record and refusal you'll see happens live on it. Each request is one case output checkers meet, from a safe table to an attempt to trick the model.",
   "part": "part1"
  },
  {

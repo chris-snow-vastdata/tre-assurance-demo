@@ -10,6 +10,7 @@ and bound to the exact bytes, and VAST lets the output out only to that project'
 
 > **Everything here is synthetic.** The Northvale TRE, its projects, researchers, output checkers and rules are
 > invented; no real patient data is used. The rules loosely follow common statistical disclosure control practice.
+> The VAST cluster is real: every trigger, function, record and refusal in the recording happens live on it.
 
 ## What it shows
 
@@ -31,3 +32,6 @@ uv venv --python 3.12 && uv pip install pypdf python-docx cryptography pytest ht
 
 With the rules alone, all 13 synthetic outputs get the expected recommendation, none too permissive. The corpus
 exercises each case once: it checks behaviour, not accuracy on real outputs.
+
+On VAST it needs a cluster with VAST DataEngine; it was recorded on VAST 5.6. Researchers
+write outputs over S3: the NFS trigger isn't available on that build.

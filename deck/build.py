@@ -355,11 +355,14 @@ text(s, 1.14, 4.65, 11.0, 0.95, [[("The cases  ", {"bold": True, "color": VBLUE}
      ("a safe table · small cells · zeros · a figure · model coefficients · per-person residuals · a dominated total · "
       "a differencing pair · direct identifiers · a methods note · a prompt-injection attempt · a duplicate", {"color": WHITE})]],
      size=14, anchor=MSO_ANCHOR.MIDDLE)
-text(s, 0.84, 5.8, 11.6, 0.6, "The TRE, its projects, people and rules are invented, and no real patient data is used. "
-     "The rules loosely follow common disclosure control practice; they are not any real TRE's policy.", size=12, color=MUTED)
+text(s, 0.84, 5.75, 11.6, 0.7, [[("The data is synthetic; the VAST cluster is real.  ", {"bold": True, "color": NAVY}),
+     ("Every trigger, function, record and refusal in the demo happens live on it. "
+      "The TRE, its people and rules are invented, no real patient data is used, and the rules are not any real TRE's policy.",
+      {"color": MUTED})]], size=12)
 notes(s, "s08", "The TRE", "The demo uses a fictional TRE, Northvale: thirteen synthetic output requests from two research "
       "projects, six output-checking rules in two versions, and six people: researchers, two output checkers and a data "
-      "custodian. Each request is one case output checkers meet, from a safe table to an attempt to trick the model.")
+      "custodian. The data is synthetic, but the VAST cluster is real: every trigger, function, record and refusal "
+      "you'll see happens live on it. Each request is one case output checkers meet, from a safe table to an attempt to trick the model.")
 
 
 def divider(title, sub):

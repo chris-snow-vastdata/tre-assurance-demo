@@ -102,6 +102,8 @@ p("Everything in the demonstration is synthetic: a fictional TRE, Northvale, wit
   "request is one case output checkers meet: a safe table, small cells, a zero, a figure, model coefficients, per-person "
   "residuals, a dominated total, a pair of tables that differ by a few people, direct identifiers, a methods note, a "
   "prompt-injection attempt and a duplicate. No real patient data is used, and the rules are not any real TRE's policy.")
+p("The data is synthetic; the VAST cluster is real. Every trigger, function, record and refusal in the demonstration "
+  "happens live on it.")
 figure("02-t02.png", "The output checker's overview after the airlock sweep: thirteen requests checked in place, with their findings.")
 
 doc.add_heading("What the Rules Look For", level=1)
